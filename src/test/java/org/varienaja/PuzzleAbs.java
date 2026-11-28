@@ -120,6 +120,10 @@ public class PuzzleAbs {
     return getInput().stream().map(Long::parseLong).collect(Collectors.toCollection(ArrayList::new));
   }
 
+  protected List<Long> getLongTestInput() {
+    return getTestInput().stream().map(Long::parseLong).collect(Collectors.toCollection(ArrayList::new));
+  }
+
   protected Stream<String> getStreamingInput() {
     return getStreamingInput(getResourceName());
   }

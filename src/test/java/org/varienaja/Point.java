@@ -19,9 +19,11 @@ public class Point {
   public static Point directionFromChar(char c) {
     if (c == 'U' || c == 'N' || c == '^') { // Up, North
       return dNorth;
-    } else if (c == 'D' || c == 'S' || c == 'v') { // Down, South
+    }
+    if (c == 'D' || c == 'S' || c == 'v') { // Down, South
       return dSouth;
-    } else if (c == 'R' || c == 'E' || c == '>') { // Right, East
+    }
+    if (c == 'R' || c == 'E' || c == '>') { // Right, East
       return dEast;
     }
     return dWest;
@@ -49,8 +51,7 @@ public class Point {
 
   @Override
   public boolean equals(Object other) {
-    if (other instanceof Point) {
-      Point o = (Point)other;
+    if (other instanceof Point o) {
       return x == o.x && y == o.y;
     }
     return false;
@@ -122,8 +123,8 @@ public class Point {
   }
 
   public boolean nextTo(Point other) {
-    return (x == other.x && (y == other.y + 1 || y == other.y - 1)) //
-        || (y == other.y && (x == other.x + 1 || x == other.x - 1));
+    return x == other.x && (y == other.y + 1 || y == other.y - 1) //
+        || y == other.y && (x == other.x + 1 || x == other.x - 1);
   }
 
   @Override

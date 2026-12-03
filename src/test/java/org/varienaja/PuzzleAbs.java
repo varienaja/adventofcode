@@ -7,10 +7,11 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.SequencedMap;
 import java.util.TreeMap;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -74,8 +75,8 @@ public class PuzzleAbs {
     return Arrays.stream(numbers.split(separatorRegex)).mapToLong(Long::parseLong).boxed().toList();
   }
 
-  public Map<Point, Character> parseWorld(List<String> lines) {
-    Map<Point, Character> world = new HashMap<>();
+  public SequencedMap<Point, Character> parseWorld(List<String> lines) {
+    SequencedMap<Point, Character> world = new LinkedHashMap<>();
     for (int y = 0; y < lines.size(); ++y) {
       String line = lines.get(y);
       for (int x = 0; x < line.length(); ++x) {
